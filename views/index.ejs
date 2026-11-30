@@ -4,12 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-        <%= title %>
+        Szabadságok
     </title>
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1><%= title %></h1>
-    Hello EJS!
+    <h1>Szabadság-igénylő alkalmazás</h1>
+    <form method="post">
+        <label for="nev">Név:</label>
+        <input type="text" name="nev" value="<%= locals.nev %>">
+        <label for="kezdoDatum">Kezdő dátum:</label>
+        <input type="date" name="kezdoDatum" value="<%= locals.kezdoDatum %>">
+        <label for="vegDatum">Vég dátum:</label>
+        <input type="date" name="vegDatum" value="<%= locals.vegDatum %>">
+        <label for="fizetett">Fizetett?</label>
+        <input type="checkbox" name="fizetett" value="on">
+        <label for="azonosito">Azonosító:</label>
+        <input type="text" name="azonosito" value="<%= locals.azonosito %>" placeholder="(ABC-123)">
+        <label for="indoklas">Indoklás:</label>
+        <input type="text" name="indoklas" value="<%= locals.indoklas %>">
+        <button type="submit">Küld!</button>
+    </form>
+
+    <% if(errors) { %>
+        <% errors.forEach(item => { %>
+            <p style="color: red;"><%= item %></p>    
+        <% }) %>
+    <% } %>
+
+    <% if(success) { %>
+        <p style="color: green;"><%= success %></p>
+    <% } %>
+    
+
 </body>
 </html>
